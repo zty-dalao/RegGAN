@@ -59,13 +59,14 @@ class Cyc_Trainer():
         #Dataset loader
         level = config['noise_level']  # set noise level
         
+        # 较新的 torchvision 版本中，fillcolor 参数已被移除，取而代之的是 fill 参数。继续使用旧参数会导致此错误
         transforms_1 = [ToPILImage(),
-                   RandomAffine(degrees=level,translate=[0.02*level, 0.02*level],scale=[1-0.02*level, 1+0.02*level],fillcolor=-1),
+                   RandomAffine(degrees=level,translate=[0.02*level, 0.02*level],scale=[1-0.02*level, 1+0.02*level],fill=-1),
                    ToTensor(),
                    Resize(size_tuple = (config['size'], config['size']))]
     
         transforms_2 = [ToPILImage(),
-                   RandomAffine(degrees=1,translate=[0.02, 0.02],scale=[0.98, 1.02],fillcolor=-1),
+                   RandomAffine(degrees=1,translate=[0.02, 0.02],scale=[0.98, 1.02],fill=-1),
                    ToTensor(),
                    Resize(size_tuple = (config['size'], config['size']))]
 

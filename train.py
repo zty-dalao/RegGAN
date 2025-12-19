@@ -5,11 +5,13 @@ import os
 from trainer import Cyc_Trainer,Nice_Trainer,P2p_Trainer,Munit_Trainer,Unit_Trainer
 import yaml
 
-os.environ["CUDA_VISIBLE_DEVICES"] = "2"
+# 原来为2，这里改成1
+os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 
+# i那般yaml的load函数需要加Loader参数
 def get_config(config):
     with open(config, 'r') as stream:
-        return yaml.load(stream)
+        return yaml.load(stream,Loader=yaml.FullLoader)
 
 def main():
     parser = argparse.ArgumentParser()
