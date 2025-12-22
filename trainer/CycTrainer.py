@@ -47,11 +47,11 @@ class Cyc_Trainer():
         self.L1_loss = torch.nn.L1Loss()
 
         # Inputs & targets memory allocation
-        Tensor = torch.cuda.FloatTensor if config['cuda'] else torch.Tensor
-        self.input_A = Tensor(config['batchSize'], config['input_nc'], config['size'], config['size'])
-        self.input_B = Tensor(config['batchSize'], config['output_nc'], config['size'], config['size'])
-        self.target_real = Variable(Tensor(1,1).fill_(1.0), requires_grad=False)
-        self.target_fake = Variable(Tensor(1,1).fill_(0.0), requires_grad=False)
+        self.device = torch.device('cuda' if config['cuda'] and torch.cuda.is_available() else 'cpu')
+        self.input_A = torch.empty(config['batchSize'], config['input_nc'], config['size'], config['size'], device=self.device)
+        self.input_B = torch.empty(config['batchSize'], config['output_nc'], config['size'], config['size'], device=self.device)
+        self.target_real = Variable(torch.empty(1,1, device=self.device).fill_(1.0), requires_grad=False)
+        self.target_fake = Variable(torch.empty(1,1, device=self.device).fill_(0.0), requires_grad=False)
 
         self.fake_A_buffer = ReplayBuffer()
         self.fake_B_buffer = ReplayBuffer()

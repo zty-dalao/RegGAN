@@ -64,3 +64,11 @@ year={2021},
 url={https://openreview.net/forum?id=C0GmZH2RnVR}
 }
 ```
+
+## dataset数据配置
+
+数据存放格式在Yaml文件夹下面的*.yaml的dataset字段
+
+## weight权重
+
+存放在weight文件夹下面

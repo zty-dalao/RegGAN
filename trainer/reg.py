@@ -119,7 +119,7 @@ class Reg(nn.Module):
     def get_identity_grid(self):
         x = torch.linspace(-1.0, 1.0, self.ow)
         y = torch.linspace(-1.0, 1.0, self.oh)
-        xx, yy = torch.meshgrid([y, x])
+        xx, yy = torch.meshgrid([y, x],indexing='xy')
         xx = xx.unsqueeze(dim=0)
         yy = yy.unsqueeze(dim=0)
         identity = torch.cat((yy, xx), dim=0).unsqueeze(0)

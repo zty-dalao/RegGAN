@@ -5,6 +5,9 @@ import os
 from trainer import Cyc_Trainer,Nice_Trainer,P2p_Trainer,Munit_Trainer,Unit_Trainer
 import yaml
 
+import sys
+sys.path.append("..")
+
 # 原来为2，这里改成1
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 

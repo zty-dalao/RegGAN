@@ -24,6 +24,9 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+data1/
+weight/
+output/
 
 # PyInstaller
 #  Usually these files are written by a python script from a template

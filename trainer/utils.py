@@ -31,7 +31,7 @@ class Resize():
 class ToTensor():
     def __call__(self, tensor):
         tensor = np.expand_dims(tensor, 0)
-        return torch.from_numpy(tensor)
+        return torch.from_numpy(tensor.copy())
 
 def tensor2image(tensor):
     image = (127.5*(tensor.cpu().float().numpy()))+127.5
